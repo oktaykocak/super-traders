@@ -1,0 +1,563 @@
+{
+  "info": {
+    "name": "Super Trader API",
+    "description": "Complete API collection for Super Trader - Order Management, Portfolio Management, Share Management, and User Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "portfolioId",
+      "value": "1364382f-83c7-44ee-94b5-8cf26c9546e5",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "081c7728-c4aa-41d1-845f-4b0a87b0e4be",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Order Management",
+      "item": [
+        {
+          "name": "Place BUY Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"BUY\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 1,\n  \"price\": 150.25,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Place a BUY order with specified price and quantity. Order will be matched automatically if possible."
+          }
+        },
+        {
+          "name": "Place SELL Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"SELL\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 2,\n  \"price\": 145.0,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Place a SELL order. System will check available shares and reserve them for the order."
+          }
+        },
+        {
+          "name": "Get Order Book",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/book/GOG",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "book", "GOG"]
+            },
+            "description": "Get current order book for a share showing bids (BUY orders) and asks (SELL orders)"
+          }
+        },
+        {
+          "name": "Get Portfolio Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/portfolio/{{portfolioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "portfolio", "{{portfolioId}}"]
+            },
+            "description": "Get all orders for a specific portfolio"
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/ORDER_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "ORDER_ID_HERE"]
+            },
+            "description": "Cancel an active order. PARTIAL orders will be marked as PARTIAL_CANCELLED."
+          }
+        },
+        {
+          "name": "Update Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 148.0,\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/ORDER_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "ORDER_ID_HERE"]
+            },
+            "description": "Update order price and/or quantity"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Get all users in the system"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}"]
+            },
+            "description": "Get specific user details"
+          }
+        },
+        {
+          "name": "Get User Balance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "balance"]
+            },
+            "description": "Get user's current balance"
+          }
+        },
+        {
+          "name": "Deposit Money",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/deposit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "deposit"]
+            },
+            "description": "Deposit money to user account"
+          }
+        },
+        {
+          "name": "Withdraw Money",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/withdraw",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "withdraw"]
+            },
+            "description": "Withdraw money from user account"
+          }
+        },
+        {
+          "name": "Transfer to Portfolio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"portfolioId\": \"{{portfolioId}}\",\n  \"amount\": 2000.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/transfer-to-portfolio",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "transfer-to-portfolio"]
+            },
+            "description": "Transfer money from user account to portfolio"
+          }
+        },
+        {
+          "name": "Transfer from Portfolio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"portfolioId\": \"{{portfolioId}}\",\n  \"amount\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/transfer-from-portfolio",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "transfer-from-portfolio"]
+            },
+            "description": "Transfer money from portfolio to user account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Portfolio Management",
+      "item": [
+        {
+          "name": "Get All Portfolios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolios"]
+            },
+            "description": "Get all portfolios in the system"
+          }
+        },
+        {
+          "name": "Get Portfolio by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolios/{{portfolioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolios", "{{portfolioId}}"]
+            },
+            "description": "Get portfolio details including balance and holdings"
+          }
+        },
+        {
+          "name": "Create New Portfolio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Trading Portfolio\",\n  \"balance\": 10000.00,\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolios"]
+            },
+            "description": "Create a new portfolio for a user"
+          }
+        },
+        {
+          "name": "Get User Portfolios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolios/user/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolios", "user", "{{userId}}"]
+            },
+            "description": "Get all portfolios for a specific user"
+          }
+        },
+        {
+          "name": "Delete Portfolio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolios/{{portfolioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolios", "{{portfolioId}}"]
+            },
+            "description": "Delete a portfolio (must be empty)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Share Management",
+      "item": [
+        {
+          "name": "Get All Shares",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shares",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares"]
+            },
+            "description": "Get all registered shares with current prices"
+          }
+        },
+        {
+          "name": "Get Share by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shares/SHARE_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares", "SHARE_ID_HERE"]
+            },
+            "description": "Get specific share details by ID"
+          }
+        },
+        {
+          "name": "Create New Share",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbol\": \"NEW\",\n  \"name\": \"New Company Inc.\",\n  \"currentPrice\": 125.50,\n  \"description\": \"A new technology company\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/shares",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares"]
+            },
+            "description": "Register a new share"
+          }
+        },
+        {
+          "name": "Update Share",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"currentPrice\": 180.25,\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/shares/SHARE_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares", "SHARE_ID_HERE"]
+            },
+            "description": "Update share information"
+          }
+        },
+        {
+          "name": "Delete Share",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shares/SHARE_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares", "SHARE_ID_HERE"]
+            },
+            "description": "Delete a share (must not be in use)"
+          }
+        },
+        {
+          "name": "Get Share Price History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/shares/SHARE_ID_HERE/price-history",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "shares", "SHARE_ID_HERE", "price-history"]
+            },
+            "description": "Get price history for a share"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "Test Order Matching",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"BUY\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 1,\n  \"price\": 200.0,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Test order matching with high price BUY order"
+          }
+        },
+        {
+          "name": "Test Insufficient Balance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"BUY\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 1000,\n  \"price\": 1000.0,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Test BUY order with insufficient balance - should return 400"
+          }
+        },
+        {
+          "name": "Test Insufficient Shares",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"SELL\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 1000,\n  \"price\": 100.0,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Test SELL order with insufficient shares - should return 400"
+          }
+        },
+        {
+          "name": "Test Invalid Share Symbol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"BUY\",\n  \"shareSymbol\": \"INVALID\",\n  \"quantity\": 1,\n  \"price\": 100.0,\n  \"portfolioId\": \"{{portfolioId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Test with invalid share symbol - should return 400"
+          }
+        },
+        {
+          "name": "Test Invalid Portfolio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"BUY\",\n  \"shareSymbol\": \"GOG\",\n  \"quantity\": 1,\n  \"price\": 100.0,\n  \"portfolioId\": \"invalid-portfolio-id\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            },
+            "description": "Test with invalid portfolio ID - should return 400"
+          }
+        }
+      ]
+    }
+  ]
+}
